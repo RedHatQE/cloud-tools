@@ -52,7 +52,7 @@ def aws_nuke(aws_regions: str, all_aws_regions: bool) -> None:
     if not shutil.which("cloud-nuke"):
         raise CloudCLIError("cloud-nuke is not installed; install from: https://github.com/gruntwork-io/cloud-nuke")
 
-    if all_aws_regions and aws_regions or not (all_aws_regions or aws_regions):
+    if (all_aws_regions and aws_regions) or not (all_aws_regions or aws_regions):
         raise CloudCLIError("Either pass --all-aws-regions or --aws-regions to run cleanup")
 
     _aws_regions = aws_region_names() if all_aws_regions else aws_regions.split(",")
